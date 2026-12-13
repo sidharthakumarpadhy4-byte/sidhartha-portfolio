@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidhartha Kumar Padhy — Software Engineer Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0C',
+            charcoal: '#121216',
+            ivory: '#F4F1EA',
+            paper: '#FAF8F5',
+            champagne: '#D4A359',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Cursor-tracking spotlight bento card effect */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      --mouse-x: -999px;
+      --mouse-y: -999px;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        420px circle at var(--mouse-x) var(--mouse-y),
+        rgba(212, 163, 89, 0.45),
+        transparent 55%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x) var(--mouse-y),
+        rgba(212, 163, 89, 0.08),
+        transparent 60%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-editorial-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(212, 163, 89, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 163, 89, 0.04) 1px, transparent 1px);
+    }
+
+    /* Print styling for clean resume export */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .print-card {
+        border: 1px solid #d4d4d8 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-zinc-900 dark:bg-obsidian dark:text-zinc-100 font-sans antialiased selection:bg-champagne/30 selection:text-zinc-950 dark:selection:text-white bg-editorial-grid transition-colors duration-300">
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="no-print sticky top-0 z-50 border-b border-zinc-200/80 dark:border-white/[0.08] bg-ivory/80 dark:bg-obsidian/80 backdrop-blur-xl">
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Monogram -->
+      <a href="#summary" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-zinc-900 dark:bg-champagne text-champagne dark:text-obsidian font-mono font-bold text-xs flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+          SKP
+        </span>
+        <span class="hidden sm:inline font-display font-bold text-sm tracking-tight text-zinc-950 dark:text-white">
+          Sidhartha Kumar Padhy
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex items-center gap-1 sm:gap-1.5 text-xs font-medium overflow-x-auto">
+        <a href="#summary" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.07] transition-all">
+          Summary
+        </a>
+        <a href="#experience" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.07] transition-all">
+          Experience
+        </a>
+        <a href="#skills" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.07] transition-all">
+          Skills
+        </a>
+        <a href="#education" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.07] transition-all">
+          Education
+        </a>
+        <a href="#contact" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.07] transition-all">
+          Contact
+        </a>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="p-2 rounded-xl bg-paper dark:bg-charcoal border border-zinc-200/90 dark:border-white/[0.09] text-zinc-700 dark:text-zinc-300 hover:border-champagne/60 transition-all cursor-pointer"
+          title="Switch Light / Dark Mode"
+        >
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-champagne"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-800"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-20 space-y-20">
+
+    <!-- ==================== 1. HERO & SUMMARY BENTO ==================== -->
+    <section id="summary" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- Left Main Editorial Identity & Summary (7 cols) -->
+      <div class="lg:col-span-7 rounded-3xl p-7 sm:p-9 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-champagne/15 text-amber-800 dark:text-champagne border border-champagne/30 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            <span>Software Engineer • Full Stack Development</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.12]">
+            SIDHARTHA KUMAR PADHY
+          </h1>
+
+          <div class="mt-6 pt-6 border-t border-zinc-200/80 dark:border-white/[0.08]">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Summary</span>
+            <p class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+              Software Engineer with 3+ years of total experience in Full Stack Development, building and maintaining web applications using Java, Spring Boot, React.js, JavaScript, MySQL, and REST APIs. Experienced in developing scalable web solutions, implementing backend services, and creating responsive user interfaces.
+            </p>
+          </div>
+        </div>
+
+        <!-- One-Click Copy Email & Recruiter-Protected Phone Access -->
+        <div class="mt-8 pt-6 border-t border-zinc-200/80 dark:border-white/[0.08] flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="copyText('sidharthakumarpadhy4@gmail.com', 'Email')"
+            class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-mono bg-ivory hover:bg-zinc-200/70 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-800 dark:text-zinc-200 border border-zinc-200/90 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+            title="Click to copy email"
+          >
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-champagne shrink-0"></i>
+            <span class="break-all">sidharthakumarpadhy4@gmail.com</span>
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-400 group-hover:text-champagne transition-colors shrink-0"></i>
+          </button>
+
+          <div id="heroPhoneSlot" class="inline-flex">
+            <button
+              type="button"
+              onclick="openRecruiterModal()"
+              class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-mono bg-champagne/12 hover:bg-champagne/20 text-amber-900 dark:text-champagne border border-champagne/35 hover:border-champagne/70 transition-all cursor-pointer"
+              title="Verify recruiter passcode to view phone number"
+            >
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-champagne shrink-0"></i>
+              <span>Recruiter Access • View Phone</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Core Technologies Bento Card (5 cols) -->
+      <div class="lg:col-span-5 rounded-3xl p-7 sm:p-8 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Core Technologies</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-champagne/15 text-amber-800 dark:text-champagne border border-champagne/25">
+              3+ Years Exp.
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">Java</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">Spring Boot</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">React.js</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">JavaScript</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">MySQL</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">REST APIs</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">ArcGIS Server</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.06] flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+              <span class="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-zinc-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+          <span>Full Stack Development</span>
+          <a href="#experience" class="inline-flex items-center gap-1 text-amber-700 dark:text-champagne hover:underline">
+            <span>View Experience</span>
+            <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. WORK EXPERIENCE SECTION ==================== -->
+    <section id="experience" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200/80 dark:border-white/[0.08] pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-champagne">01 / Career History</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white mt-1">Experience</h2>
+        </div>
+
+        <!-- Section-Wide Domain Filter Pills -->
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-exp-filter="all"
+            class="exp-filter-btn active px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-zinc-900 text-ivory dark:bg-champagne dark:text-obsidian transition-all cursor-pointer"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-exp-filter="enterprise"
+            class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Enterprise &amp; Payroll
+          </button>
+          <button
+            type="button"
+            data-exp-filter="sms"
+            class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Real-Time SMS App
+          </button>
+          <button
+            type="button"
+            data-exp-filter="gis"
+            class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Utility Network GIS
+          </button>
+          <button
+            type="button"
+            data-exp-filter="course"
+            class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Course Management
+          </button>
+          <button
+            type="button"
+            data-exp-filter="support"
+            class="exp-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Production Support
+          </button>
+        </div>
+      </div>
+
+      <div id="experienceList" class="space-y-6">
+        
+        <!-- ROLE 1: Inovaantage systems private limited -->
+        <article data-role-domains="enterprise sms gis" class="exp-role-card rounded-3xl p-7 sm:p-8 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-zinc-200/80 dark:border-white/[0.08]">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
+                  Inovaantage systems private limited
+                </h3>
+              </div>
+              <p class="text-sm sm:text-base font-medium text-amber-700 dark:text-champagne mt-1">
+                Software Engineer
+              </p>
+            </div>
+
+            <span class="self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-champagne/15 text-amber-800 dark:text-champagne border border-champagne/25 shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              <span>May 2024 - Nov 2025</span>
+            </span>
+          </div>
+
+          <!-- Exact Resume Bullets for Inovaantage -->
+          <ul id="inovaantageBullets" class="mt-6 space-y-3 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Developed and maintained enterprise web applications using Java, Spring Boot, React.js, JavaScript, HTML5, CSS3, and MySQL.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Developed backend services using Java and Spring Boot for enterprise applications.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Designed and implemented RESTful APIs for a Payroll Management System.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Integrated React.js frontend components with backend REST APIs to support seamless data communication.</span>
+            </li>
+            <li data-domain="sms" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Built a browser-based SMS application using JavaScript, HTML, CSS, and API integration for real-time communication.</span>
+            </li>
+            <li data-domain="sms" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Implemented message tracking, notifications, and input validation features to improve user experience.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Developed and enhanced responsive frontend interfaces using React.js, JavaScript, HTML5, and CSS3.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Worked on frontend bug fixing, API integration, UI enhancements, and application troubleshooting.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Improved application performance by optimizing SQL queries and backend logic.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Debugged and resolved production issues, improving application stability and reliability.</span>
+            </li>
+            <li data-domain="enterprise" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Collaborated with development teams to analyze requirements, troubleshoot technical issues, and deliver application enhancements.</span>
+            </li>
+            <li data-domain="gis" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Worked on Utility Network GIS application development and spatial data integration.</span>
+            </li>
+            <li data-domain="gis" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Created interactive GIS maps and layers for utility asset visualization.</span>
+            </li>
+            <li data-domain="gis" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Integrated spatial databases with GIS services and implemented asset search functionality.</span>
+            </li>
+            <li data-domain="gis" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Implemented network tracing features and published map services using ArcGIS Server.</span>
+            </li>
+            <li data-domain="gis" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Performed spatial data validation, editing, and GIS data management activities.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- ROLE 2: Genowti Lue Global -->
+        <article data-role-domains="course" class="exp-role-card rounded-3xl p-7 sm:p-8 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-zinc-200/80 dark:border-white/[0.08]">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
+                Genowti Lue Global
+              </h3>
+              <p class="text-sm sm:text-base font-medium text-amber-700 dark:text-champagne mt-1">
+                Software Developer
+              </p>
+            </div>
+
+            <span class="self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-ivory dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-champagne"></i>
+              <span>Feb 2023 - Mar 2024</span>
+            </span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Developed a Course Management System using Java, Spring Boot, React.js, and MySQL.</span>
+            </li>
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Designed and implemented REST APIs for course, student, and faculty management modules.</span>
+            </li>
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Developed responsive frontend components using React.js and integrated backend REST APIs.</span>
+            </li>
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Implemented user authentication and role-based access control.</span>
+            </li>
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Built features for course enrollment, attendance tracking, assignment management, and progress monitoring.</span>
+            </li>
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Optimized SQL queries and database operations.</span>
+            </li>
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Participated in feature development, bug fixing, frontend integration, and deployment activities.</span>
+            </li>
+            <li data-domain="course" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Collaborated with cross-functional teams to deliver business solutions.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- ROLE 3: I.M.S.I Staffing Pvt. Ltd -->
+        <article data-role-domains="support" class="exp-role-card rounded-3xl p-7 sm:p-8 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-zinc-200/80 dark:border-white/[0.08]">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
+                I.M.S.I Staffing Pvt. Ltd
+              </h3>
+              <p class="text-sm sm:text-base font-medium text-amber-700 dark:text-champagne mt-1">
+                Application Support Engineer
+              </p>
+            </div>
+
+            <span class="self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-ivory dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-champagne"></i>
+              <span>Feb 2022 - Aug 2022</span>
+            </span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            <li data-domain="support" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Provided production support for Java-based enterprise applications with React.js-based frontends.</span>
+            </li>
+            <li data-domain="support" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Investigated and resolved application errors, UI issues, and performance bottlenecks.</span>
+            </li>
+            <li data-domain="support" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Worked closely with development teams to troubleshoot and fix backend Java and frontend React.js defects.</span>
+            </li>
+            <li data-domain="support" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Assisted in frontend enhancements, API testing, debugging, and application troubleshooting.</span>
+            </li>
+            <li data-domain="support" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Analyzed application issues and provided effective technical solutions to improve system stability.</span>
+            </li>
+            <li data-domain="support" class="exp-bullet flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne mt-2 shrink-0"></span>
+              <span>Supported application maintenance and issue resolution in production environments.</span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. SKILLS SECTION (EXACT RESUME SKILLS) ==================== -->
+    <section id="skills" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200/80 dark:border-white/[0.08] pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-champagne">02 / Technical &amp; Core Competencies</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white mt-1">Skills</h2>
+        </div>
+
+        <!-- Interactive Category Filter Pills -->
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-skill-filter="all"
+            class="skill-filter-btn active px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-zinc-900 text-ivory dark:bg-champagne dark:text-obsidian transition-all cursor-pointer"
+          >
+            All (18)
+          </button>
+          <button
+            type="button"
+            data-skill-filter="backend"
+            class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Backend &amp; Data
+          </button>
+          <button
+            type="button"
+            data-skill-filter="frontend"
+            class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Frontend
+          </button>
+          <button
+            type="button"
+            data-skill-filter="tools"
+            class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Tools &amp; DevOps
+          </button>
+          <button
+            type="button"
+            data-skill-filter="professional"
+            class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-paper dark:bg-charcoal text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          >
+            Professional
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl p-7 sm:p-8 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card">
+        <div id="skillsGrid" class="flex flex-wrap gap-3">
+          <span data-category="backend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Java
+          </span>
+          <span data-category="frontend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            JavaScript
+          </span>
+          <span data-category="backend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Spring Boot
+          </span>
+          <span data-category="frontend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            React.js
+          </span>
+          <span data-category="frontend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            HTML5
+          </span>
+          <span data-category="frontend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            CSS
+          </span>
+          <span data-category="backend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            MySQL
+          </span>
+          <span data-category="tools" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Git
+          </span>
+          <span data-category="tools" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            GitHub
+          </span>
+          <span data-category="tools" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Docker
+          </span>
+          <span data-category="backend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            REST APIs
+          </span>
+          <span data-category="backend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Object-Oriented Programming (OOP)
+          </span>
+          <span data-category="frontend" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Cross-Browser Compatibility
+          </span>
+          <span data-category="professional" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Customer Interaction
+          </span>
+          <span data-category="professional" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Time Management
+          </span>
+          <span data-category="professional" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Teamwork
+          </span>
+          <span data-category="tools" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            MS Office Proficiency
+          </span>
+          <span data-category="professional" class="skill-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono bg-ivory dark:bg-white/[0.04] text-zinc-900 dark:text-zinc-100 border border-zinc-200/90 dark:border-white/[0.08]">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            Communication Skills
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. STANDALONE EDUCATION QUALIFICATION SECTION ==================== -->
+    <section id="education" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-zinc-200/80 dark:border-white/[0.08] pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-champagne">03 / Academic Background</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white mt-1">Education Qualification</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Primary Card: Bachelor of Technology (7 cols) -->
+        <div class="lg:col-span-7 rounded-3xl p-7 sm:p-8 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-champagne/15 text-amber-800 dark:text-champagne border border-champagne/25">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                <span>2017 - 2021</span>
+              </span>
+              <div class="w-10 h-10 rounded-2xl bg-champagne/15 text-amber-800 dark:text-champagne flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white leading-snug">
+              Bachelor of Technology, Computer Science and Engineering
+            </h3>
+
+            <p class="text-sm sm:text-base font-medium text-amber-700 dark:text-champagne mt-3">
+              National Institute of Science and Technology
+            </p>
+            <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-1">
+              Nist Berhampur
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-zinc-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            <span>Graduation</span>
+            <span class="text-zinc-800 dark:text-zinc-200">2017 - 2021</span>
+          </div>
+        </div>
+
+        <!-- Secondary Cards: 12th - Science & 10th - General (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- 12th - Science -->
+          <div class="flex-1 rounded-3xl p-6 sm:p-7 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-champagne">Higher Secondary</span>
+                <h4 class="font-display font-bold text-lg sm:text-xl text-zinc-950 dark:text-white mt-1">
+                  12th - Science
+                </h4>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-ivory dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] shrink-0">
+                2015 - 2017
+              </span>
+            </div>
+          </div>
+
+          <!-- 10th - General -->
+          <div class="flex-1 rounded-3xl p-6 sm:p-7 bg-paper/95 dark:bg-charcoal/95 border border-zinc-200/90 dark:border-white/[0.08] shadow-sm spotlight-card print-card flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-champagne">Secondary School</span>
+                <h4 class="font-display font-bold text-lg sm:text-xl text-zinc-950 dark:text-white mt-1">
+                  10th - General
+                </h4>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-ivory dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/[0.08] shrink-0">
+                2015
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 5. CONTACT FOOTER (EXACT RESUME DETAILS) ==================== -->
+  <footer id="contact" class="scroll-mt-24 border-t border-zinc-200/80 dark:border-white/[0.08] bg-paper/80 dark:bg-charcoal/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-champagne text-champagne dark:text-obsidian font-mono font-bold text-xs flex items-center justify-center">
+          SKP
+        </span>
+        <div>
+          <p class="font-display font-bold text-sm text-zinc-950 dark:text-white">SIDHARTHA KUMAR PADHY</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          onclick="copyText('sidharthakumarpadhy4@gmail.com', 'Email')"
+          class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-mono bg-ivory hover:bg-zinc-200/70 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-800 dark:text-zinc-200 border border-zinc-200/90 dark:border-white/[0.08] hover:border-champagne/50 transition-all cursor-pointer"
+          title="Click to copy email"
+        >
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-champagne"></i>
+          <span>sidharthakumarpadhy4@gmail.com</span>
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-400 group-hover:text-champagne transition-colors"></i>
+        </button>
+
+        <div id="footerPhoneSlot" class="inline-flex">
+          <button
+            type="button"
+            onclick="openRecruiterModal()"
+            class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-mono bg-champagne/12 hover:bg-champagne/20 text-amber-900 dark:text-champagne border border-champagne/35 hover:border-champagne/70 transition-all cursor-pointer"
+            title="Verify recruiter passcode to view phone number"
+          >
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-champagne"></i>
+            <span>Recruiter Access • View Phone</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== RECRUITER-ONLY PHONE ACCESS MODAL ==================== -->
+  <div
+    id="recruiterModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recruiterModalTitle"
+    onclick="closeRecruiterModal()"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-opacity"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="w-full max-w-md rounded-3xl p-6 sm:p-7 bg-paper dark:bg-charcoal border border-zinc-200/90 dark:border-champagne/30 shadow-2xl relative"
+    >
+      <!-- Close Button -->
+      <button
+        type="button"
+        onclick="closeRecruiterModal()"
+        aria-label="Close recruiter verification modal"
+        class="absolute top-5 right-5 p-2 rounded-xl text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-champagne/15 text-amber-800 dark:text-champagne border border-champagne/30 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-amber-700 dark:text-champagne">Restricted Contact</span>
+          <h3 id="recruiterModalTitle" class="font-display font-bold text-lg text-zinc-950 dark:text-white">
+            Recruiter Phone Access
+          </h3>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Direct phone access is restricted to verified recruiters and hiring managers. Enter your access passcode below to unlock the phone number.
+      </p>
+
+      <!-- Passcode Verification Form -->
+      <form id="recruiterAccessForm" onsubmit="verifyRecruiterPasscode(event)" class="mt-5 space-y-3">
+        <div>
+          <label for="recruiterPasscodeInput" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+            Enter Recruiter Passcode
+          </label>
+          <div class="flex items-center gap-2">
+            <input
+              id="recruiterPasscodeInput"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Enter access passcode"
+              class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-mono bg-ivory dark:bg-obsidian text-zinc-900 dark:text-white placeholder:text-zinc-400 border border-zinc-300 dark:border-white/[0.12] focus:outline-none focus:border-champagne transition-colors"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-zinc-900 text-ivory dark:bg-champagne dark:text-obsidian hover:opacity-90 transition-all shrink-0 cursor-pointer"
+            >
+              Unlock
+            </button>
+          </div>
+          <p id="recruiterErrorMsg" class="hidden mt-2 text-xs font-mono text-red-600 dark:text-red-400">
+            Invalid passcode. Please request recruiter access via email below.
+          </p>
+        </div>
+      </form>
+
+      <!-- Request Passcode via Email Options (Zero Passcode Hints) -->
+      <div class="mt-5 pt-4 border-t border-zinc-200/80 dark:border-white/[0.08] space-y-3">
+        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+          <span>Request Passcode via Email</span>
+          <span>Verified Recruiters</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="openGmailPasscodeRequest()"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-mono font-medium bg-champagne/15 hover:bg-champagne/25 text-amber-900 dark:text-champagne border border-champagne/35 transition-all cursor-pointer"
+            title="Compose request directly in Gmail Web"
+          >
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Open in Gmail Web</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openDefaultMailPasscodeRequest()"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-mono font-medium bg-ivory hover:bg-zinc-200/70 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 border border-zinc-200/90 dark:border-white/[0.1] transition-all cursor-pointer"
+            title="Open in your default Mail app"
+          >
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-champagne shrink-0"></i>
+            <span>Default Mail App</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="copyPasscodeRequestTemplate()"
+          class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-mono text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white bg-ivory/70 dark:bg-white/[0.03] hover:bg-zinc-200/60 dark:hover:bg-white/[0.07] border border-zinc-200/80 dark:border-white/[0.08] transition-all cursor-pointer"
+          title="Copy email address and ready-to-send passcode request message"
+        >
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-champagne shrink-0"></i>
+          <span>Copy Email &amp; Request Template</span>
+        </button>
+
+        <!-- Re-lock Phone Button (visible after unlocking) -->
+        <div id="modalRelockRow" class="hidden pt-2 border-t border-zinc-200/70 dark:border-white/[0.06]">
+          <button
+            type="button"
+            onclick="lockRecruiterPhone()"
+            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-mono font-medium bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-300/70 dark:hover:bg-white/[0.12] transition-all cursor-pointer"
+          >
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-champagne shrink-0"></i>
+            <span>Lock Phone Number Again</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION FOR ONE-CLICK COPY ==================== -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-950 dark:bg-champagne text-ivory dark:text-obsidian text-xs font-mono font-medium shadow-xl border border-champagne/30">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne dark:text-obsidian"></i>
+      <span id="copyToastText">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // 1. Dark / Light Theme Toggle
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+    });
+
+    // 2. Cursor-Tracking Spotlight Effect on Bento Cards
+    const spotlightCards = document.querySelectorAll('.spotlight-card');
+    spotlightCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // 3. One-Click Copy to Clipboard (using textarea + execCommand for reliable iframe support)
+    let toastTimeout;
+    function copyText(value, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = value;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        showToast(`${label} copied: ${value}`);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('copyToast');
+      const toastText = document.getElementById('copyToastText');
+      toastText.textContent = message;
+
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2600);
+    }
+
+    // 4. Recruiter-Only Phone Access Logic (Base64 encoded so not plain-text in initial DOM)
+    const ENCODED_CONTACT = 'KzkxODkxNzYwNDI1OQ==';
+    const ENCODED_KEY = 'UkVDUlVJVEVSMjAyNw==';
+    const RECRUITER_EMAIL = 'sidharthakumarpadhy4@gmail.com';
+    let isPhoneUnlocked = false;
+    const REQUEST_SUBJECT = 'Recruiter Passcode Request - Sidhartha Kumar Padhy';
+    const REQUEST_BODY =
+      'Hi Sidhartha,\n\n' +
+      'I reviewed your portfolio and would like to request the recruiter access passcode to view your contact number.\n\n' +
+      'Recruiter Name: \n' +
+      'Company: ';
+
+    function openGmailPasscodeRequest() {
+      const gmailUrl =
+        'https://mail.google.com/mail/?view=cm&fs=1' +
+        '&to=' + encodeURIComponent(RECRUITER_EMAIL) +
+        '&su=' + encodeURIComponent(REQUEST_SUBJECT) +
+        '&body=' + encodeURIComponent(REQUEST_BODY);
+
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      showToast('Opening Gmail compose in a new tab...');
+    }
+
+    function openDefaultMailPasscodeRequest() {
+      const mailtoUrl =
+        'mailto:' + RECRUITER_EMAIL +
+        '?subject=' + encodeURIComponent(REQUEST_SUBJECT) +
+        '&body=' + encodeURIComponent(REQUEST_BODY);
+
+      const tempLink = document.createElement('a');
+      tempLink.href = mailtoUrl;
+      tempLink.target = '_blank';
+      tempLink.rel = 'noopener noreferrer';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+
+      copyPasscodeRequestTemplate(true);
+      showToast('Mail app triggered & request copied as backup');
+    }
+
+    function copyPasscodeRequestTemplate(silent) {
+      const fullTemplate =
+        'To: ' + RECRUITER_EMAIL + '\n' +
+        'Subject: ' + REQUEST_SUBJECT + '\n\n' +
+        REQUEST_BODY;
+
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = fullTemplate;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (!silent) {
+          showToast('Email & request template copied to clipboard');
+        }
+      } catch (err) {
+        console.error('Template copy failed:', err);
+      }
+    }
+
+    function openRecruiterModal() {
+      const modal = document.getElementById('recruiterModal');
+      const input = document.getElementById('recruiterPasscodeInput');
+      const errorMsg = document.getElementById('recruiterErrorMsg');
+      const relockRow = document.getElementById('modalRelockRow');
+
+      if (errorMsg) errorMsg.classList.add('hidden');
+      if (input) input.value = '';
+      if (relockRow) {
+        if (isPhoneUnlocked) {
+          relockRow.classList.remove('hidden');
+        } else {
+          relockRow.classList.add('hidden');
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+      setTimeout(() => {
+        if (input) input.focus();
+      }, 50);
+    }
+
+    function closeRecruiterModal() {
+      const modal = document.getElementById('recruiterModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyRecruiterPasscode(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('recruiterPasscodeInput');
+      const errorMsg = document.getElementById('recruiterErrorMsg');
+      const entered = input ? input.value.trim().toUpperCase() : '';
+
+      if (entered && btoa(entered) === ENCODED_KEY) {
+        isPhoneUnlocked = true;
+        const decodedPhone = atob(ENCODED_CONTACT);
+        renderUnlockedPhone(decodedPhone);
+        closeRecruiterModal();
+        showToast('Recruiter access verified • Phone unlocked');
+      } else {
+        if (errorMsg) errorMsg.classList.remove('hidden');
+        if (input) input.focus();
+      }
+    }
+
+    function lockRecruiterPhone() {
+      isPhoneUnlocked = false;
+      const slots = [
+        document.getElementById('heroPhoneSlot'),
+        document.getElementById('footerPhoneSlot')
+      ];
+
+      slots.forEach((slot) => {
+        if (!slot) return;
+        slot.innerHTML = `
+          <button
+            type="button"
+            onclick="openRecruiterModal()"
+            class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-mono bg-champagne/12 hover:bg-champagne/20 text-amber-900 dark:text-champagne border border-champagne/35 hover:border-champagne/70 transition-all cursor-pointer"
+            title="Verify recruiter passcode to view phone number"
+          >
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-champagne shrink-0"></i>
+            <span>Recruiter Access • View Phone</span>
+          </button>
+        `;
+      });
+
+      closeRecruiterModal();
+      lucide.createIcons();
+      showToast('Phone number locked');
+    }
+
+    function renderUnlockedPhone(phoneValue) {
+      const slots = [
+        document.getElementById('heroPhoneSlot'),
+        document.getElementById('footerPhoneSlot')
+      ];
+
+      slots.forEach((slot) => {
+        if (!slot) return;
+        slot.innerHTML = `
+          <div class="inline-flex items-center rounded-2xl bg-ivory dark:bg-white/[0.04] border border-champagne/45 overflow-hidden">
+            <button
+              type="button"
+              onclick="copyText('${phoneValue}', 'Phone')"
+              class="group inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-mono text-zinc-900 dark:text-zinc-100 hover:bg-champagne/15 transition-colors cursor-pointer"
+              title="Click to copy phone number"
+            >
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-champagne shrink-0"></i>
+              <span>${phoneValue}</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-400 group-hover:text-champagne transition-colors shrink-0"></i>
+            </button>
+            <a
+              href="tel:${phoneValue}"
+              class="px-3 py-2.5 text-xs font-mono text-amber-800 dark:text-champagne hover:bg-champagne/20 border-l border-zinc-200/80 dark:border-white/[0.08] transition-colors inline-flex items-center gap-1"
+              title="Call now"
+            >
+              <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+              <span>Call</span>
+            </a>
+            <button
+              type="button"
+              onclick="lockRecruiterPhone()"
+              class="px-2.5 py-2.5 text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-white/[0.08] border-l border-zinc-200/80 dark:border-white/[0.08] transition-colors inline-flex items-center cursor-pointer"
+              title="Lock phone number"
+            >
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+      });
+
+      lucide.createIcons();
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeRecruiterModal();
+    });
+
+    // 5. Section-Wide Experience Domain Filter
+    const expFilterBtns = document.querySelectorAll('.exp-filter-btn');
+    const expRoleCards = document.querySelectorAll('.exp-role-card');
+
+    expFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-exp-filter');
+
+        expFilterBtns.forEach((b) => {
+          b.classList.remove('bg-zinc-900', 'text-ivory', 'dark:bg-champagne', 'dark:text-obsidian');
+          b.classList.add('bg-paper', 'dark:bg-charcoal', 'text-zinc-700', 'dark:text-zinc-300', 'border', 'border-zinc-200/80', 'dark:border-white/[0.08]');
+        });
+
+        btn.classList.remove('bg-paper', 'dark:bg-charcoal', 'text-zinc-700', 'dark:text-zinc-300', 'border', 'border-zinc-200/80', 'dark:border-white/[0.08]');
+        btn.classList.add('bg-zinc-900', 'text-ivory', 'dark:bg-champagne', 'dark:text-obsidian');
+
+        expRoleCards.forEach((card) => {
+          const domains = (card.getAttribute('data-role-domains') || '').split(' ');
+          if (filter === 'all' || domains.includes(filter)) {
+            card.classList.remove('hidden');
+            const bullets = card.querySelectorAll('.exp-bullet');
+            bullets.forEach((li) => {
+              const bulletDomain = li.getAttribute('data-domain');
+              if (filter === 'all' || bulletDomain === filter) {
+                li.classList.remove('hidden');
+                li.classList.add('flex');
+              } else {
+                li.classList.add('hidden');
+                li.classList.remove('flex');
+              }
+            });
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 6. Skills Category Filter
+    const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillPills = document.querySelectorAll('#skillsGrid .skill-pill');
+
+    skillFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const category = btn.getAttribute('data-skill-filter');
+
+        skillFilterBtns.forEach((b) => {
+          b.classList.remove('bg-zinc-900', 'text-ivory', 'dark:bg-champagne', 'dark:text-obsidian');
+          b.classList.add('bg-paper', 'dark:bg-charcoal', 'text-zinc-700', 'dark:text-zinc-300', 'border', 'border-zinc-200/80', 'dark:border-white/[0.08]');
+        });
+
+        btn.classList.remove('bg-paper', 'dark:bg-charcoal', 'text-zinc-700', 'dark:text-zinc-300', 'border', 'border-zinc-200/80', 'dark:border-white/[0.08]');
+        btn.classList.add('bg-zinc-900', 'text-ivory', 'dark:bg-champagne', 'dark:text-obsidian');
+
+        skillPills.forEach((pill) => {
+          const pillCat = pill.getAttribute('data-category');
+          if (category === 'all' || pillCat === category) {
+            pill.classList.remove('hidden');
+            pill.classList.add('inline-flex');
+          } else {
+            pill.classList.add('hidden');
+            pill.classList.remove('inline-flex');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
